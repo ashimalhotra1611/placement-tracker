@@ -4,12 +4,12 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 m-0">My Applications</h1>
-    <a href="{% url 'add_application' %}" class="btn btn-primary">+ Add Application</a>
+    <h1 class="h3 m-0 page-title">
+    <a href="{% url 'add_application' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Application</a>
 </div>
-
 <form method="get" class="row g-2 mb-3">
     <div class="col-md-6">
-        <input type="text" name="q" class="form-control" placeholder="Company ya role search karo" value="{{ q }}">
+        <input type="text" name="q" class="form-control" placeholder="Search by company or role{{ q }}">
     </div>
     <div class="col-md-3">
         <select name="status" class="form-select">
@@ -50,13 +50,14 @@
                     {% endif %}
                 </td>
                 <td>{{ app.applied_date }}</td>
+                <td>{{ app.interview_date|default:"-" }}</td>
                 <td>
                     <a href="{% url 'edit_application' app.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
                     <a href="{% url 'delete_application' app.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
                 </td>
             </tr>
             {% empty %}
-            <tr><td colspan="6" class="text-center text-muted py-4">Koi application nahi mili.</td></tr>
+            <tr><td colspan="6" class="text-center text-muted py-4">No applications found</td></tr>
             {% endfor %}
         </tbody>
     </table>

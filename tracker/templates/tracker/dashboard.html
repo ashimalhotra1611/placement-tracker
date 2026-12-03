@@ -13,7 +13,7 @@
                 <span class="badge bg-warning text-dark">{{ app.interview_date }}</span>
             </li>
             {% empty %}
-            <li class="list-group-item text-muted">Abhi koi interview date nahi hai.</li>
+            <li class="list-group-item text-muted">No Upcoming Events.</li>
             {% endfor %}
         </ul>
     </div>
@@ -21,28 +21,33 @@
 
 <div class="row g-3 mb-4">
     <div class="col-6 col-md">
-        <div class="card text-center shadow-sm"><div class="card-body">
-            <div class="text-muted">Total</div><div class="fs-3 fw-bold">{{ total }}</div>
+        <div class="card text-center" style="border-top: 4px solid #64748b;"><div class="card-body">
+            <i class="bi bi-collection fs-4 text-secondary"></i>
+            <div class="text-muted small">Total</div><div class="fs-3 fw-bold">{{ total }}</div>
         </div></div>
     </div>
     <div class="col-6 col-md">
-        <div class="card text-center shadow-sm"><div class="card-body">
-            <div class="text-primary">Applied</div><div class="fs-3 fw-bold">{{ applied }}</div>
+        <div class="card text-center" style="border-top: 4px solid #3b82f6;"><div class="card-body">
+            <i class="bi bi-send fs-4 text-primary"></i>
+            <div class="text-muted small">Applied</div><div class="fs-3 fw-bold">{{ applied }}</div>
         </div></div>
     </div>
     <div class="col-6 col-md">
-        <div class="card text-center shadow-sm"><div class="card-body">
-            <div class="text-warning">Interview</div><div class="fs-3 fw-bold">{{ interview }}</div>
+        <div class="card text-center" style="border-top: 4px solid #f59e0b;"><div class="card-body">
+            <i class="bi bi-chat-dots fs-4 text-warning"></i>
+            <div class="text-muted small">Interview</div><div class="fs-3 fw-bold">{{ interview }}</div>
         </div></div>
     </div>
     <div class="col-6 col-md">
-        <div class="card text-center shadow-sm"><div class="card-body">
-            <div class="text-success">Offer</div><div class="fs-3 fw-bold">{{ offer }}</div>
+        <div class="card text-center" style="border-top: 4px solid #22c55e;"><div class="card-body">
+            <i class="bi bi-trophy fs-4 text-success"></i>
+            <div class="text-muted small">Offer</div><div class="fs-3 fw-bold">{{ offer }}</div>
         </div></div>
     </div>
     <div class="col-6 col-md">
-        <div class="card text-center shadow-sm"><div class="card-body">
-            <div class="text-danger">Rejected</div><div class="fs-3 fw-bold">{{ rejected }}</div>
+        <div class="card text-center" style="border-top: 4px solid #ef4444;"><div class="card-body">
+            <i class="bi bi-x-circle fs-4 text-danger"></i>
+            <div class="text-muted small">Rejected</div><div class="fs-3 fw-bold">{{ rejected }}</div>
         </div></div>
     </div>
 </div>
@@ -61,7 +66,7 @@
                 {% for app in recent %}
                 <li class="list-group-item">{{ app.company }} - {{ app.role }} ({{ app.get_status_display }})</li>
                 {% empty %}
-                <li class="list-group-item text-muted">Abhi koi application nahi hai.</li>
+                <li class="list-group-item text-muted">No applications yet.</li>
                 {% endfor %}
             </ul>
         </div></div>

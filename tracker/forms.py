@@ -1,6 +1,7 @@
 from django import forms
 from .models import Application
 
+
 class ApplicationForm(forms.ModelForm):
     class Meta:
         model = Application
@@ -9,6 +10,7 @@ class ApplicationForm(forms.ModelForm):
             'applied_date': forms.DateInput(attrs={'type': 'date'}),
             'interview_date': forms.DateInput(attrs={'type': 'date'}),
         }
+
 
 class ResumeMatchForm(forms.Form):
     resume = forms.FileField(label='Resume (PDF)')
@@ -20,7 +22,7 @@ class ResumeMatchForm(forms.Form):
     def clean_resume(self):
         f = self.cleaned_data['resume']
         if not f.name.lower().endswith('.pdf'):
-            raise forms.ValidationError('Sirf PDF file upload karo.')
+            raise forms.ValidationError('Please upload a PDF file.')
         if f.size > 5 * 1024 * 1024:
-            raise forms.ValidationError('File 5 MB se chhoti honi chahiye.')
-        return 
+            raise forms.ValidationError('File must be smaller than 5 MB.')
+        return f

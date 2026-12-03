@@ -15,7 +15,6 @@ A Django web app to track internship and job applications in one place.
 - Search and filter applications
 - Bootstrap-styled responsive UI
 
-
 ## Tech Stack
 - Python
 - Django

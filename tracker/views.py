@@ -103,7 +103,7 @@ def resume_matcher(request):
             except Exception:
                 resume_text = ''
             if not resume_text.strip():
-                error = 'Resume se text nahi nikal paya. Text wali PDF upload karo (scan ya image wali nahi).'
+                               error = 'Could not read text from this resume. Please upload a text-based PDF (not a scanned image).'
             else:
                 percent, matched, missing, total = match_resume(
                     resume_text, form.cleaned_data['job_description']
