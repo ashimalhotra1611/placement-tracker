@@ -14,6 +14,59 @@ A Django web app to track internship and job applications in one place.
 - Dashboard with status counts and a status chart
 - Search and filter applications
 - Bootstrap-styled responsive UI
+- Resume matcher: upload a PDF resume and a job description to see match percent and missing skills
+
+**Job Title: Web Developer Intern**
+
+We are looking for a motivated Web Developer Intern with knowledge of HTML, CSS, JavaScript, and Bootstrap.
+
+**Responsibilities:**
+- Develop and maintain responsive websites.
+- Create user-friendly web pages using HTML, CSS, and JavaScript.
+- Work with Bootstrap for website design.
+- Understand backend development using Python and Django.
+- Work with SQL and databases.
+- Identify and fix website bugs.
+- Collaborate with team members on web development projects.
+
+**Required Skills:**
+- HTML5 and CSS3
+- JavaScript
+- Bootstrap
+- Python and Django
+- SQL / MySQL
+- Git and GitHub
+- Basic understanding of responsive web design.
+
+**Qualification:** Currently pursuing a degree in Computer Science, IT, or a related field.
+
+**Experience:** Freshers and students can apply.
+
+**Job Title: Web Developer Intern**
+
+We are looking for a motivated Web Developer Intern with knowledge of HTML, CSS, JavaScript, and Bootstrap.
+
+**Responsibilities:**
+- Develop and maintain responsive websites.
+- Create user-friendly web pages using HTML, CSS, and JavaScript.
+- Work with Bootstrap for website design.
+- Understand backend development using Python and Django.
+- Work with SQL and databases.
+- Identify and fix website bugs.
+- Collaborate with team members on web development projects.
+
+**Required Skills:**
+- HTML5 and CSS3
+- JavaScript
+- Bootstrap
+- Python and Django
+- SQL / MySQL
+- Git and GitHub
+- Basic understanding of responsive web design.
+
+**Qualification:** Currently pursuing a degree in Computer Science, IT, or a related field.
+
+**Experience:** Freshers and students can apply.
 
 ## Tech Stack
 - Python
@@ -32,9 +85,6 @@ python manage.py migrate
 python manage.py runserver
 ```
 Then open http://127.0.0.1:8000 in your browser and sign up for a new account.
-
-## Planned Features
-- Resume upload with job description match score
 
 ## Author
 Ashi Malhotra, MCA (Integrated) student

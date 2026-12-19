@@ -37,29 +37,52 @@
                 <th>Actions</th>
             </tr>
         </thead>
-        <tbody>
-            {% for app in applications %}
-            <tr>
-                <td>{{ app.company }}</td>
-                <td>{{ app.role }}</td>
-                <td>
-                    {% if app.status == 'applied' %}<span class="badge bg-primary">{{ app.get_status_display }}</span>
-                    {% elif app.status == 'interview' %}<span class="badge bg-warning text-dark">{{ app.get_status_display }}</span>
-                    {% elif app.status == 'offer' %}<span class="badge bg-success">{{ app.get_status_display }}</span>
-                    {% else %}<span class="badge bg-danger">{{ app.get_status_display }}</span>
-                    {% endif %}
-                </td>
-                <td>{{ app.applied_date }}</td>
-                <td>{{ app.interview_date|default:"-" }}</td>
-                <td>
-                    <a href="{% url 'edit_application' app.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
-                    <a href="{% url 'delete_application' app.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="6" class="text-center text-muted py-4">No applications found</td></tr>
-            {% endfor %}
-        </tbody>
+        
+                <tbody>
+  {% for app in applications %}
+  <!-- Main Row -->
+  <tr class="app-row" onclick="toggleDrawer(this, event)">
+    <td><span class="chevron">▸</span> <strong>{{ app.company }}</strong></td>
+    <td>{{ app.role }}</td>
+    <td>
+      {% if app.status == 'applied' %}
+        <span class="badge bg-primary">{{ app.get_status_display }}</span>
+      {% elif app.status == 'interview' %}
+        <span class="badge bg-warning text-dark">{{ app.get_status_display }}</span>
+      {% elif app.status == 'offer' %}
+        <span class="badge bg-success">{{ app.get_status_display }}</span>
+      {% else %}
+        <span class="badge bg-danger">{{ app.get_status_display }}</span>
+      {% endif %}
+    </td>
+    <td>{{ app.applied_date }}</td>
+    <td class="interview-cell" data-date="{{ app.interview_date|date:'Y-m-d' }}">
+      {{ app.interview_date|default:"-" }} <span class="countdown-pill"></span>
+    </td>
+    <td onclick="event.stopPropagation()">
+      <a href="{% url 'edit_application' app.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+      <a href="{% url 'delete_application' app.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+    </td>
+  </tr>
+
+  <!-- Expandable Prep Notes Row -->
+  <tr class="drawer-row" style="display: none;">
+    <td colspan="6">
+      <div class="drawer-box">
+        <label><strong>Interview Prep & Notes:</strong></label>
+        <textarea rows="3" placeholder="Round details, recruiter contact, ya important topics likhein..."
+                  onblur="saveNotes({{ app.pk }}, this.value)">{{ app.notes|default_if_none:"" }}</textarea>
+        <div class="drawer-actions">
+          <small id="status-msg-{{ app.pk }}" class="text-muted">Click outside to save notes</small>
+          <a href="{% url 'resume_matcher' %}?role={{ app.role|urlencode }}&company={{ app.company|urlencode }}" class="btn btn-sm btn-primary">
+            Match Resume →
+          </a>
+        </div>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
     </table>
 </div>
 {% endblock %}
