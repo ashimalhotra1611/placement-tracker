@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.db.models import Q
+from django.db.models import Count, Q
 from .models import Application
 from .forms import ApplicationForm, ResumeMatchForm
 from .matcher import extract_text, match_resume
@@ -22,7 +22,14 @@ def signup(request):
 
 @login_required
 def application_list(request):
-    applications = Application.objects.filter(user=request.user)
+    user_applications = Application.objects.filter(user=request.user)
+    summary = user_applications.aggregate(
+        total=Count('pk'),
+        interviews=Count('pk', filter=Q(status='interview')),
+        offers=Count('pk', filter=Q(status='offer')),
+        rejected=Count('pk', filter=Q(status='rejected')),
+    )
+    applications = user_applications
 
     q = request.GET.get('q', '').strip()
     status = request.GET.get('status', '')
@@ -38,6 +45,7 @@ def application_list(request):
         'q': q,
         'status': status,
         'status_choices': Application.STATUS_CHOICES,
+        'summary': summary,
     })
 
 
