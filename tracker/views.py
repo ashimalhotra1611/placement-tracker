@@ -1,4 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
+                                                                                                                                                                                                from django.views.decorators.http import require_POST
+from django.http import JsonResponse
+import json
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
@@ -83,6 +86,28 @@ def delete_application(request, pk):
         application.delete()
         return redirect('application_list')
     return render(request, 'tracker/confirm_delete.html', {'application': application})
+
+
+@login_required
+@require_POST
+def update_application_prep(request, pk):
+    application = get_object_or_404(Application, pk=pk, user=request.user)
+    application.interview_round = request.POST.get('interview_round', '').strip()
+    application.job_link = request.POST.get('job_link', '').strip()
+    application.notes = request.POST.get('notes', '').strip()
+
+    checklist_raw = request.POST.get('prep_checklist', '[]')
+    try:
+        checklist = json.loads(checklist_raw)
+        if not isinstance(checklist, list):
+            checklist = []
+    except json.JSONDecodeError:
+        checklist = []
+    application.prep_checklist = checklist
+    application.save(update_fields=[
+        'interview_round', 'job_link', 'notes', 'prep_checklist',
+    ])
+    return JsonResponse({'ok': True})
 
 @login_required
 def dashboard(request):

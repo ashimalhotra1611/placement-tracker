@@ -102,15 +102,60 @@
   <tr class="drawer-row" style="display: none;">
     <td colspan="6">
       <div class="drawer-box">
-        <label><strong>Interview Prep & Notes:</strong></label>
-        <textarea rows="3" placeholder="Round details, recruiter contact, ya important topics likhein..."
-                  onblur="saveNotes({{ app.pk }}, this.value)">{{ app.notes|default_if_none:"" }}</textarea>
-        <div class="drawer-actions">
-          <small id="status-msg-{{ app.pk }}" class="text-muted">Click outside to save notes</small>
-          <a href="{% url 'resume_matcher' %}?role={{ app.role|urlencode }}&company={{ app.company|urlencode }}" class="btn btn-sm btn-primary">
-            Match Resume →
-          </a>
-        </div>
+        <form class="prep-form" data-url="{% url 'update_application_prep' app.pk %}">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Interview Round</label>
+              <input type="text" name="interview_round" class="form-control"
+                     value="{{ app.interview_round }}" placeholder="e.g. Technical Round 1">
+            </div>
+            <div class="col-md-8">
+              <label class="form-label fw-semibold">Job Link</label>
+              <input type="url" name="job_link" class="form-control"
+                     value="{{ app.job_link }}" placeholder="https://company.com/jobs/...">
+            </div>
+            <div class="col-md-7">
+              <label class="form-label fw-semibold">Interview Prep & Notes</label>
+              <textarea name="notes" rows="4" class="form-control"
+                        placeholder="Round details, recruiter contact, important topics...">{{ app.notes|default_if_none:"" }}</textarea>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label fw-semibold d-block">Prep Checklist</label>
+              {% with checklist=app.prep_checklist|default:"{}" %}
+              <div class="form-check">
+                <input class="form-check-input prep-item" type="checkbox" value="Resume updated"
+                  {% if "Resume updated" in checklist %}checked{% endif %}>
+                <label class="form-check-label">Resume updated</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input prep-item" type="checkbox" value="Job description reviewed"
+                  {% if "Job description reviewed" in checklist %}checked{% endif %}>
+                <label class="form-check-label">Job description reviewed</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input prep-item" type="checkbox" value="Company researched"
+                  {% if "Company researched" in checklist %}checked{% endif %}>
+                <label class="form-check-label">Company researched</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input prep-item" type="checkbox" value="Mock interview done"
+                  {% if "Mock interview done" in checklist %}checked{% endif %}>
+                <label class="form-check-label">Mock interview done</label>
+              </div>
+              {% endwith %}
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <small class="prep-status text-muted"></small>
+            <div class="d-flex gap-2">
+              <a href="{% url 'resume_matcher' %}?role={{ app.role|urlencode }}&company={{ app.company|urlencode }}" class="btn btn-sm btn-outline-primary">
+                Match Resume
+              </a>
+              <button type="submit" class="btn btn-sm btn-primary">Save Prep Details</button>
+            </div>
+          </div>
+        </form>
       </div>
     </td>
   </tr>
@@ -118,4 +163,39 @@
 </tbody>
     </table>
 </div>
+<style>
+  .drawer-box { background: #f8fafc; padding: 1rem; border-radius: 12px; }
+  .drawer-row td { background: #f8fafc; }
+</style>
+<script>
+  function toggleDrawer(row, event) {
+    const drawer = row.nextElementSibling;
+    if (drawer?.classList.contains('drawer-row')) {
+      drawer.style.display = drawer.style.display === 'none' ? 'table-row' : 'none';
+      row.querySelector('.chevron').textContent = drawer.style.display === 'none' ? '▸' : '▾';
+    }
+  }
+
+  document.querySelectorAll('.prep-form').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = form.querySelector('.prep-status');
+      const checklist = [...form.querySelectorAll('.prep-item:checked')].map((item) => item.value);
+      const formData = new FormData(form);
+      formData.set('prep_checklist', JSON.stringify(checklist));
+
+      try {
+        const response = await fetch(form.dataset.url, {
+          method: 'POST',
+          body: formData,
+          headers: {'X-CSRFToken': formData.get('csrfmiddlewaretoken')},
+        });
+        if (!response.ok) throw new Error('Save failed');
+        status.textContent = 'Saved';
+      } catch (error) {
+        status.textContent = 'Could not save';
+      }
+    });
+  });
+</script>
 {% endblock %}

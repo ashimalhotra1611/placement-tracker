@@ -5,10 +5,15 @@ from .models import Application
 class ApplicationForm(forms.ModelForm):
     class Meta:
         model = Application
-        fields = ['company', 'role', 'status', 'applied_date', 'interview_date', 'notes']
+        fields = [
+            'company', 'role', 'status', 'applied_date', 'interview_date',
+            'interview_round', 'job_link', 'notes', 'prep_checklist',
+        ]
         widgets = {
             'applied_date': forms.DateInput(attrs={'type': 'date'}),
             'interview_date': forms.DateInput(attrs={'type': 'date'}),
+            'job_link': forms.URLInput(attrs={'placeholder': 'https://...'}),
+            'prep_checklist': forms.HiddenInput(),
         }
 
 
