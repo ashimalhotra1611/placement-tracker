@@ -15,6 +15,7 @@ A Django web app to track internship and job applications in one place.
 - Search and filter applications
 - Bootstrap-styled responsive UI
 - Resume matcher: upload a PDF resume and a job description to see match percent and missing skills
+- AI resume feedback using Google Gemini API
 
 **Job Title: Web Developer Intern**
 
