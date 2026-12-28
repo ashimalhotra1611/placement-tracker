@@ -1,3 +1,5 @@
+import re
+from .ai import ai_feedback
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.http import JsonResponse
@@ -141,11 +143,14 @@ def resume_matcher(request):
                 percent, matched, missing, total = match_resume(
                     resume_text, form.cleaned_data['job_description']
                 )
+                                # email aur phone number Gemini ko mat bhejo
+                safe_text = re.sub(r'\S+@\S+|\+?\d[\d\s-]{8,}\d', '', resume_text)
                 result = {
                     'percent': percent,
                     'matched': matched,
                     'missing': missing,
                     'total': total,
+                    'ai_feedback': ai_feedback(safe_text, form.cleaned_data['job_description']),
                 }
     else:
         form = ResumeMatchForm()
